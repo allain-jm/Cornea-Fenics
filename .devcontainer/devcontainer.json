@@ -1,0 +1,29 @@
+{
+  "name": "Dolfin Mech Dev",
+  // Si vous voulez build depuis un dockerfile
+  // "build": {
+  //   "dockerfile": "Dockerfile"
+  // },
+  // si une image existe déjà pour éviter les doublons et le stockage perdu inutilement
+  "image": "dolfin_mech:dev_v2019_legacy",
+  
+  // Définit l'utilisateur interne (comme dans l'image FEniCS)
+  // "remoteUser": "root",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-toolsai.jupyter",
+        "ms-python.vscode-pylance",
+        "oderwat.indent-rainbow"
+      ]
+    }
+  // }
+  },
+
+  // C'est cette commande qui remplace votre installation manuelle !
+  // Elle installe le dossier courant (.) en mode éditable (-e) dès la création.
+  // ~/home/tlavigne/Documents/Git/Post_Doc_LMS/Prise_en_main_dolfin_mech/dolfin_mech/
+  "postCreateCommand": "pip3 install -e ./dolfin_mech"
+}
